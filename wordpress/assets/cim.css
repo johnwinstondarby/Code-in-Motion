@@ -615,6 +615,20 @@
   --cim-control-hover: #323A4A;
   --cim-focus: #A8B3C2;
   --cim-pane-focus: #A8B3C2;
+  --cim-term-path: #7CB7FF;
+  --cim-term-branch: #7CB7FF;
+  --cim-term-symbol: #7CB7FF;
+  --cim-term-command: #7CB7FF;
+  --cim-git-old: #7CB7FF;
+  --cim-git-new: #7CB7FF;
+  --cim-git-hunk: #7CB7FF;
+  --cim-git-meta: #7CB7FF;
+  --cim-git-hash: #7CB7FF;
+  --cim-git-head: #7CB7FF;
+  --cim-git-local: #7CB7FF;
+  --cim-git-remote: #7CB7FF;
+  --cim-git-tag: #7CB7FF;
+  --cim-git-advice: #7CB7FF;
 }
 
 .cim[data-cim-theme="high-contrast"]:has(> [data-cim-player="console-explanation"]) {
@@ -638,6 +652,20 @@
   --cim-control-hover: #171B22;
   --cim-focus: #8DB4E2;
   --cim-pane-focus: #8DB4E2;
+  --cim-term-path: #82C4FF;
+  --cim-term-branch: #82C4FF;
+  --cim-term-symbol: #82C4FF;
+  --cim-term-command: #82C4FF;
+  --cim-git-old: #82C4FF;
+  --cim-git-new: #82C4FF;
+  --cim-git-hunk: #82C4FF;
+  --cim-git-meta: #82C4FF;
+  --cim-git-hash: #82C4FF;
+  --cim-git-head: #82C4FF;
+  --cim-git-local: #82C4FF;
+  --cim-git-remote: #82C4FF;
+  --cim-git-tag: #82C4FF;
+  --cim-git-advice: #82C4FF;
 }
 
 .cim[data-cim-theme="light"]:has(> [data-cim-player="console-explanation"]) {
@@ -661,6 +689,57 @@
   --cim-control-hover: #DCE3ED;
   --cim-focus: #3F4A5A;
   --cim-pane-focus: #1F2937;
+  --cim-term-path: #1A4B8C;
+  --cim-term-branch: #1A4B8C;
+  --cim-term-symbol: #1A4B8C;
+  --cim-term-command: #1A4B8C;
+  --cim-git-old: #1A4B8C;
+  --cim-git-new: #1A4B8C;
+  --cim-git-hunk: #1A4B8C;
+  --cim-git-meta: #1A4B8C;
+  --cim-git-hash: #1A4B8C;
+  --cim-git-head: #1A4B8C;
+  --cim-git-local: #1A4B8C;
+  --cim-git-remote: #1A4B8C;
+  --cim-git-tag: #1A4B8C;
+  --cim-git-advice: #1A4B8C;
+}
+
+.cim[data-cim-theme="starship"]:has(> [data-cim-player="console-explanation"]) {
+  --cim-console-background: #000000;
+  --cim-console-text: #C3CCD8;
+  --cim-console-quiet: #8A95A5;
+  --cim-limn: #FFFFFF;
+  --cim-risk-free: #7BD88F;
+  --cim-risk-trace: #F2B35B;
+  --cim-risk-final: #FF7A7A;
+  --cim-explanation-background: #171B22;
+  --cim-explanation-prose: #A8B3C2;
+  --cim-explanation-heading: #E8ECF2;
+  --cim-wayfinding: #5AC4C8;
+  --cim-explanation-control: #A9B1BD;
+  --cim-structural-border: #323A4A;
+  --cim-frame-background: #171B22;
+  --cim-frame-text: #A8B3C2;
+  --cim-control-text: #E8ECF2;
+  --cim-control-border: #A8B3C2;
+  --cim-control-hover: #323A4A;
+  --cim-focus: #A8B3C2;
+  --cim-pane-focus: #A8B3C2;
+  --cim-term-path: #56D4DD;
+  --cim-term-branch: #C792EA;
+  --cim-term-symbol: #7BD88F;
+  --cim-term-command: #FFFFFF;
+  --cim-git-old: #FF9580;
+  --cim-git-new: #7BD88F;
+  --cim-git-hunk: #56D4DD;
+  --cim-git-meta: #F2F4F8;
+  --cim-git-hash: #E5C07B;
+  --cim-git-head: #56D4DD;
+  --cim-git-local: #7BD88F;
+  --cim-git-remote: #FF9580;
+  --cim-git-tag: #E5C07B;
+  --cim-git-advice: #E5C07B;
 }
 
 @media (forced-colors: active) {
@@ -686,6 +765,20 @@
     --cim-control-hover: Canvas;
     --cim-focus: Highlight;
     --cim-pane-focus: Highlight;
+    --cim-term-path: CanvasText;
+    --cim-term-branch: CanvasText;
+    --cim-term-symbol: CanvasText;
+    --cim-term-command: CanvasText;
+    --cim-git-old: CanvasText;
+    --cim-git-new: CanvasText;
+    --cim-git-hunk: CanvasText;
+    --cim-git-meta: CanvasText;
+    --cim-git-hash: CanvasText;
+    --cim-git-head: CanvasText;
+    --cim-git-local: CanvasText;
+    --cim-git-remote: CanvasText;
+    --cim-git-tag: CanvasText;
+    --cim-git-advice: CanvasText;
   }
 }
 /* learner-theme-presets:end */
@@ -721,4 +814,42 @@
   inset-inline-end: 0;
   bottom: 0.2em;
   margin-inline-start: 0;
+}
+
+/* ADR 0062 terminal colouring. Roles come from the renderer (data-sh on prompt parts, data-git on
+   git output segments, data-tone on authored lines). The blue teaching themes define every role
+   as console text, so only the Terminal theme changes what learners see. */
+.cim [data-cim-player="console-explanation"] [data-cim-renderer="console/v1"] [data-role="prompt"] [data-sh="path"] { color: var(--cim-term-path); }
+.cim [data-cim-player="console-explanation"] [data-cim-renderer="console/v1"] [data-role="prompt"] [data-sh="branch"] { color: var(--cim-term-branch); }
+.cim [data-cim-player="console-explanation"] [data-cim-renderer="console/v1"] [data-role="prompt"] [data-sh="symbol"] { color: var(--cim-term-symbol); }
+.cim [data-cim-player="console-explanation"] [data-cim-renderer="console/v1"] [data-role="command-line"] [data-role="command"] { color: var(--cim-term-command); }
+.cim [data-cim-player="console-explanation"] [data-cim-renderer="console/v1"] [data-role="output-line"] [data-git="old"] { color: var(--cim-git-old); }
+.cim [data-cim-player="console-explanation"] [data-cim-renderer="console/v1"] [data-role="output-line"] [data-git="new"] { color: var(--cim-git-new); }
+.cim [data-cim-player="console-explanation"] [data-cim-renderer="console/v1"] [data-role="output-line"] [data-git="hunk"] { color: var(--cim-git-hunk); }
+.cim [data-cim-player="console-explanation"] [data-cim-renderer="console/v1"] [data-role="output-line"] [data-git="meta"] { color: var(--cim-git-meta); }
+.cim [data-cim-player="console-explanation"] [data-cim-renderer="console/v1"] [data-role="output-line"] [data-git="hash"] { color: var(--cim-git-hash); }
+.cim [data-cim-player="console-explanation"] [data-cim-renderer="console/v1"] [data-role="output-line"] [data-git="head"] { color: var(--cim-git-head); }
+.cim [data-cim-player="console-explanation"] [data-cim-renderer="console/v1"] [data-role="output-line"] [data-git="local"] { color: var(--cim-git-local); }
+.cim [data-cim-player="console-explanation"] [data-cim-renderer="console/v1"] [data-role="output-line"] [data-git="remote"] { color: var(--cim-git-remote); }
+.cim [data-cim-player="console-explanation"] [data-cim-renderer="console/v1"] [data-role="output-line"] [data-git="tag"] { color: var(--cim-git-tag); }
+.cim [data-cim-player="console-explanation"] [data-cim-renderer="console/v1"] [data-role="output-line"] [data-git="advice"] { color: var(--cim-git-advice); }
+.cim[data-cim-theme="starship"] [data-cim-player="console-explanation"] [data-cim-renderer="console/v1"] [data-role="output-line"][data-tone="added"] [data-role="output-text"] { color: var(--cim-git-new); }
+.cim[data-cim-theme="starship"] [data-cim-player="console-explanation"] [data-cim-renderer="console/v1"] [data-role="output-line"][data-tone="removed"] [data-role="output-text"] { color: var(--cim-git-old); }
+/* Starship prompt form in the Terminal theme: "~/localis/handbook on main ❯". The authored text
+   stays in the DOM for copy and screen readers; only its presentation changes. */
+.cim[data-cim-theme="starship"] [data-cim-renderer="console/v1"] [data-sh="path"],
+.cim[data-cim-theme="starship"] [data-cim-renderer="console/v1"] [data-sh="branch"],
+.cim[data-cim-theme="starship"] [data-cim-renderer="console/v1"] [data-git="meta"],
+.cim[data-cim-theme="starship"] [data-cim-renderer="console/v1"] [data-git="head"],
+.cim[data-cim-theme="starship"] [data-cim-renderer="console/v1"] [data-git="local"],
+.cim[data-cim-theme="starship"] [data-cim-renderer="console/v1"] [data-git="remote"],
+.cim[data-cim-theme="starship"] [data-cim-renderer="console/v1"] [data-sh="symbol"] { font-weight: 700; }
+.cim[data-cim-theme="starship"] [data-cim-renderer="console/v1"] [data-sh="open"],
+.cim[data-cim-theme="starship"] [data-cim-renderer="console/v1"] [data-sh="close"] { display: none; }
+.cim[data-cim-theme="starship"] [data-cim-player="console-explanation"] [data-cim-renderer="console/v1"] [data-sh="branch"]::before { content: " on "; font-weight: 400; color: var(--cim-console-text); }
+.cim[data-cim-theme="starship"] [data-cim-player="console-explanation"] [data-cim-renderer="console/v1"] [data-sh="symbol"] { position: relative; color: transparent; }
+.cim[data-cim-theme="starship"] [data-cim-player="console-explanation"] [data-cim-renderer="console/v1"] [data-sh="symbol"]::after { content: "\276F"; position: absolute; inset-inline-start: 0; color: var(--cim-term-symbol); }
+@media (forced-colors: active) {
+  .cim[data-cim-theme="starship"] [data-cim-renderer="console/v1"] [data-sh="symbol"] { color: CanvasText; }
+  .cim[data-cim-theme="starship"] [data-cim-renderer="console/v1"] [data-sh="symbol"]::after { content: none; }
 }

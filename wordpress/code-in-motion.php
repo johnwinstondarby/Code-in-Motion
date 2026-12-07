@@ -7,7 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'LOCALIS_CIM_PLUGIN_VERSION', '1.0.1' );
+define( 'LOCALIS_CIM_PLUGIN_VERSION', '1.0.2' );
 define( 'LOCALIS_CIM_SCRIPT_HANDLE', 'localis-cim-wordpress' );
 define( 'LOCALIS_CIM_STYLE_HANDLE', 'localis-cim-wordpress' );
 define( 'LOCALIS_CIM_MOTION_POLICY_OPTION', 'localis_cim_motion_policy' );
@@ -139,6 +139,7 @@ function localis_cim_shortcode( $atts, $content = null ) {
 			'experience' => '',
 			'instance'   => '',
 			'theme'      => '',
+			'autoplay'   => '',
 		),
 		$atts,
 		'cim'
@@ -147,7 +148,8 @@ function localis_cim_shortcode( $atts, $content = null ) {
 	$experience_id = is_string( $atts['experience'] ) ? trim( $atts['experience'] ) : '';
 	$instance_id   = is_string( $atts['instance'] ) ? trim( $atts['instance'] ) : '';
 	$theme = is_string( $atts['theme'] ) ? trim( $atts['theme'] ) : '';
-	if ( '' !== $theme && ! in_array( $theme, array( 'localis', 'light', 'high-contrast' ), true ) ) { $theme = ''; }
+	if ( '' !== $theme && ! in_array( $theme, array( 'localis', 'light', 'high-contrast', 'starship' ), true ) ) { $theme = ''; }
+	$autoplay = is_string( $atts['autoplay'] ) ? strtolower( trim( $atts['autoplay'] ) ) : '';
 
 	if ( ! localis_cim_is_identifier( $experience_id ) ) {
 		return '';
@@ -173,9 +175,13 @@ function localis_cim_shortcode( $atts, $content = null ) {
 	if ( isset( $packs['lessons'][ $experience_id ] ) ) {
 		$instance_attribute .= sprintf( ' data-cim-pack-url="%s"', esc_url( $packs['lessons'][ $experience_id ]['url'] ) );
 	}
-	// Existing bundled lessons keep their exact markup/default; new lessons start neutral.
+	// ADR 0062: the bundled Git lessons open in the Terminal theme; other bundled lessons keep their
+	// default, and new lessons start neutral.
+	if ( '' === $theme && in_array( $experience_id, array( 'git-basic-cycle', 'git-repository-practice' ), true ) ) { $theme = 'starship'; }
 	if ( '' === $theme && ! in_array( $experience_id, array( 'git-basic-cycle', 'git-repository-practice', 'synthetic-wordpress' ), true ) ) { $theme = 'light'; }
 	if ( '' !== $theme ) { $instance_attribute .= sprintf( ' data-cim-default-theme="%s"', esc_attr( $theme ) ); }
+	// ADR 0062: autoplay on first view is the default; [cim ... autoplay="off"] opts out.
+	if ( 'off' === $autoplay ) { $instance_attribute .= ' data-cim-autoplay="off"'; }
 
 	$fallback_content = '';
 	if ( null !== $content && '' !== trim( $content ) ) {

@@ -94,7 +94,7 @@ The Git data used by the browser fixture is test-only and is not admitted to pro
 
 ## Independent pane follow and holds checkpoint
 
-ADR 0050 amends Commentary follow/scroll contracts. A stable Player-owned Console viewport survives renderer replacement. Console presentation text changes, including partial typing/output, drive its independent follow policy. Explanation follows the canonical revealed Commentary prefix. Native pointer presence, pane focus, and non-collapsed selection intersecting a pane are overlapping temporary holds. They pause movement; only scrolling away suspends following. Deliberate return to the bottom or that pane's pending button explicitly resumes. The labels are New output below and New explanation below.
+ADR 0062 amends Commentary follow/scroll contracts. A stable Player-owned Console viewport survives renderer replacement. Console presentation text changes, including partial typing/output, drive its independent follow policy. Explanation follows the canonical revealed Commentary prefix. Native pointer presence, pane focus, and non-collapsed selection intersecting a pane are overlapping temporary holds. They pause movement; only scrolling away suspends following. Deliberate return to the bottom or that pane's pending button explicitly resumes. The labels are New output below and New explanation below.
 
 Deliberate navigation may reposition both views without silently resetting learner follow ownership. Holds do not block an explicitly requested navigation. Immediate scrolling, one-pixel bottom tolerance, unchanged renderer DOM/evidence, and the closed production v2 registry remain protected.
 
@@ -112,7 +112,7 @@ Authored headings group segment Explanation entries. Progress follows the curren
 
 Five added browser cases cover headings/progress/reset, button and keyboard navigation, captured marker targets, internal Commentary selection, incoming beat links, v1 fallback, sibling isolation, and teardown. Four headless binding cases protect validation before DOM changes, construction rollback, retryable listener withdrawal, and synchronous/asynchronous failures. The complete browser suite now has 20 normal cases plus the known expected wrap failure.
 
-Production v2 registration remains closed. Engine compatibility, complete anchor/evidence/risk semantics, copy, timeline scrubbing, rate controls, color/limn work, and wrapping collision remain deferred. Pane follow and holds have shipped through ADR 0050; beat consumers are implemented here rather than deferred. No release-version change or live installation is part of this checkpoint.
+Production v2 registration remains closed. Engine compatibility, complete anchor/evidence/risk semantics, copy, timeline scrubbing, rate controls, color/limn work, and wrapping collision remain deferred. Pane follow and holds have shipped through ADR 0062; beat consumers are implemented here rather than deferred. No release-version change or live installation is part of this checkpoint.
 
 Seven additional mutation guards break manual beat navigation, final-boundary deep-link mapping, committed-beat progress, marker destination, immutable marker targeting, and listener withdrawal. All 38 guarded breakages must be caught after a passing baseline.
 

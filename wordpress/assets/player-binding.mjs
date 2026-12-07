@@ -10,6 +10,8 @@ import { createPaneHoldBinding } from './pane-hold-binding.mjs';
 import { createPaneScrollIntent } from './pane-scroll-intent.mjs';
 import { createWordPressBeatBinding } from './beat-binding.mjs';
 import { createWordPressThemeBinding } from './theme-binding.mjs';
+import { createWordPressAutoplayBinding } from './autoplay-binding.mjs';
+import { createConsoleColourBinding } from './console-colour-binding.mjs';
 import { createConsoleCopyBinding } from './console-copy-binding.mjs';
 import { createConsoleLineLimn } from './console-line-limn.mjs';
 import { createConsoleWrapBinding } from './console-wrap-binding.mjs';
@@ -238,8 +240,11 @@ export function createWordPressPlayerBinding({ root, commandPort, observationPor
     disposers.push(() => consoleScroll.dispose());
     const consoleWrap = createConsoleWrapBinding({rendererRoot});
     disposers.push(() => consoleWrap.dispose());
+    const consoleColour = createConsoleColourBinding({ rendererRoot });
+    disposers.push(() => consoleColour.dispose());
     function refreshViewports() {
       if (!disposed && root.getAttribute('data-cim-state') === 'ready') {
+        consoleColour.refresh();
         consoleWrap.refresh();
         scroll.refresh();
         consoleScroll.refresh();
@@ -259,6 +264,8 @@ export function createWordPressPlayerBinding({ root, commandPort, observationPor
     disposers.push(() => transport.dispose());
     const themeBinding = createWordPressThemeBinding({ root, onError });
     disposers.push(() => themeBinding.dispose());
+    const autoplay = createWordPressAutoplayBinding({ root, onError });
+    disposers.push(() => autoplay.dispose());
     if (content.beats.length > 0) {
       beatBinding = createWordPressBeatBinding({root,beats:content.beats,boundaryIds:content.boundaryIds,
         observation,seek:playerCommands.seek,onError});

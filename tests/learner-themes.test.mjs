@@ -128,7 +128,7 @@ function bindingFixture(view = environment().view) {
 test('learner theme binding labels one select, synchronizes roots and restores attributes on teardown', () => {
   const f=environment(); const a=bindingFixture(f.view); const b=bindingFixture(f.view);
   const first=createWordPressThemeBinding({root:a.root}); const second=createWordPressThemeBinding({root:b.root});
-  assert.deepEqual(a.select().children.map(child=>child.textContent),['Localis','High Contrast','Light']);
+  assert.deepEqual(a.select().children.map(child=>child.textContent),['Localis','High Contrast','Light','Terminal']);
   a.select().value='light';a.select().change();assert.equal(b.select().value,'light');
   a.select().failRemove=true;assert.throws(()=>first.dispose(),AggregateError);
   a.select().value='localis';a.select().change();assert.equal(b.select().value,'light');
@@ -159,7 +159,8 @@ test('learner theme palettes are complete and all instructional and interactive 
       ['limn','console-background',3],['limn','console-text',1.5],['frame-text','frame-background',4.5],
       ['control-text','frame-background',4.5],['control-text','control-hover',4.5],
       ['control-border','frame-background',3],['control-border','control-hover',3],
-      ['focus','frame-background',3],['focus','control-hover',3],['pane-focus','explanation-background',3],['pane-focus','console-background',3]];
+      ['focus','frame-background',3],['focus','control-hover',3],['pane-focus','explanation-background',3],['pane-focus','console-background',3],
+      ...['term-path','term-branch','term-symbol','term-command','git-old','git-new','git-hunk','git-meta','git-hash','git-head','git-local','git-remote','git-tag','git-advice'].map(role=>[role,'console-background',4.5])];
     for(const [text,background,min] of pairs) assert.ok(ratio(colors[text],colors[background])>=min,`${id}: ${text}/${background}`);
   }
 });
@@ -168,4 +169,11 @@ test('learner theme CSS declares every root role from the same tested palette so
   assert.ok(css.includes(generateThemeCSS()));
   for(const role of Object.keys(THEME_PRESETS.localis.colors)) assert.ok(css.includes(`--cim-${role}:`));
   assert.ok(!/var\(--cim-[^)]*,/.test(css));
+});
+
+test('ADR 0062: the Terminal default holds on light-mode devices; contrast and explicit choice still win', () => {
+  assert.equal(resolveLearnerTheme({defaultTheme:'starship',light:true}),'starship');
+  assert.equal(resolveLearnerTheme({defaultTheme:'starship',contrast:true}),'high-contrast');
+  assert.equal(resolveLearnerTheme({defaultTheme:'starship',explicit:'localis'}),'localis');
+  assert.equal(resolveLearnerTheme({defaultTheme:'localis',light:true}),'light');
 });

@@ -3,7 +3,7 @@ Tags: interactive, experience, runtime
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -53,6 +53,11 @@ No. Code in Motion opens one Admin page. Start here, Included lessons, Lesson pa
 Report defects and release issues at https://github.com/johnwinstondarby/Code-in-Motion/issues.
 
 == Changelog ==
+
+= 1.0.2 =
+* Open the bundled Git lessons in the new Terminal theme: a Starship-style prompt and git's own output colours (status sections, diffs, diffstat bars, branch and reflog decorations).
+* Start playback once when a Player first comes into view; reduced motion, learner interaction and autoplay="off" on the shortcode prevent it.
+* Keep the Localis, High Contrast and Light themes, the limn, focus bands and risk badges unchanged; renderer output and engine 1.0.1 are untouched.
 
 = 1.0.1 =
 * Put included lessons and lesson packs first in the Admin Console, with teacher guide links.
