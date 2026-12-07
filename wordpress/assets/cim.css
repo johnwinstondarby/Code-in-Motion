@@ -848,7 +848,7 @@
 .cim[data-cim-theme="starship"] [data-cim-renderer="console/v1"] [data-sh="close"] { display: none; }
 .cim[data-cim-theme="starship"] [data-cim-player="console-explanation"] [data-cim-renderer="console/v1"] [data-sh="branch"]::before { content: " on "; font-weight: 400; color: var(--cim-console-text); }
 .cim[data-cim-theme="starship"] [data-cim-player="console-explanation"] [data-cim-renderer="console/v1"] [data-sh="symbol"] { position: relative; color: transparent; }
-.cim[data-cim-theme="starship"] [data-cim-player="console-explanation"] [data-cim-renderer="console/v1"] [data-sh="symbol"]::after { content: "\276F"; position: absolute; inset-inline-start: 0; color: var(--cim-term-symbol); }
+.cim[data-cim-theme="starship"] [data-cim-player="console-explanation"] [data-cim-renderer="console/v1"] [data-sh="symbol"]::after { content: "\276F"; position: absolute; inset-inline-start: 0; text-indent: 0; color: var(--cim-term-symbol); }
 @media (forced-colors: active) {
   .cim[data-cim-theme="starship"] [data-cim-renderer="console/v1"] [data-sh="symbol"] { color: CanvasText; }
   .cim[data-cim-theme="starship"] [data-cim-renderer="console/v1"] [data-sh="symbol"]::after { content: none; }

@@ -1,13 +1,13 @@
 {
   "schema": "localis.cim/wordpress-release-info/v1",
-  "stable_tag": "1.0.1",
+  "stable_tag": "1.0.2",
   "tested_up_to": "7.1",
   "current_release": {
-    "version": "1.0.1",
+    "version": "1.0.2",
     "notes": [
-      "Put included lessons and lesson packs first in the Admin Console, with teacher guide links.",
-      "Group technical checks and the unchanged motion-policy form under keyboard-accessible, initially collapsed Support information.",
-      "Simplify the public README and move developer architecture and conventions to CONTRIBUTING.md."
+      "Open the bundled Git lessons in the new Terminal theme: a Starship-style prompt and git's own output colours (status sections, diffs, diffstat bars, branch and reflog decorations).",
+      "Start playback once when a Player first comes into view; reduced motion, learner interaction and autoplay=\"off\" on the shortcode prevent it.",
+      "Keep the Localis, High Contrast and Light themes, the limn, focus bands and risk badges unchanged; renderer output and engine 1.0.1 are untouched."
     ]
   },
   "support_uri": "https://github.com/johnwinstondarby/Code-in-Motion/issues"
